@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus-AzhuView</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <img id="background-image" src="https://picsum.photos/1920/1080?random=1" alt="Latar Belakang Acak">
+
+    <div id="main-container">
+        <button id="focus-toggle" class="focus-toggle">
+            <span class="moon-icon"></span>
+            <span class="text">Focus</span>
+            <span class="arrows">
+                <svg viewBox="0 0 10 10" width="10" height="10">
+                    <path d="M5 0 L10 5 L5 10 L0 5 Z" fill="currentColor" transform="translate(0, 0) scale(0.6) rotate(45 5 5)"/>
+                </svg>
+            </span>
+        </button>
+        
+        <div id="counter-box" class="glass-box">
+            <span class="counter-label">Clicks:</span>
+            <span id="click-count" class="counter-number">0</span>
+        </div>
+
+        <button id="reset-button" class="glass-box reset-button">
+            RESET
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

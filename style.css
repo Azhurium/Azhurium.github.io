@@ -1,0 +1,202 @@
+:root {
+    --toggle-width: 140px;
+    --toggle-height: 50px;
+    --dot-size: 38px;
+    --transition-duration: 0.4s;
+    --gap-size: 20px; 
+    --small-gap-size: 10px; 
+
+    /* Warna untuk mode Terang (Light Mode) */
+    /* MENYESUAIKAN: Mengurangi opasitas agar lebih transparan */
+    --light-bg-color: rgba(255, 255, 255, 0.05); /* Dibuat lebih transparan lagi */
+    --light-border-color: rgba(255, 255, 255, 0.6);
+    --light-text-color: #333;
+
+    /* Warna untuk mode Gelap (Dark Mode) */
+    /* MENYESUAIKAN: Mengurangi opasitas agar lebih transparan */
+    --dark-bg-color: rgba(0, 0, 0, 0.05); /* Dibuat lebih transparan lagi */
+    --dark-border-color: rgba(255, 255, 255, 0.1);
+    --dark-text-color: #f0f0f0;
+
+    /* Efek Blur */
+    /* MENINGKATKAN: Intensitas blur untuk efek kaca yang lebih jelas */
+    --blur-intensity: 20px; /* Meningkatkan blur untuk efek liquid yang lebih kuat */
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    transition: background-color var(--transition-duration) ease-in-out;
+}
+
+#main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--small-gap-size); 
+    z-index: 10;
+}
+
+#focus-toggle {
+    margin-bottom: calc(var(--gap-size) - var(--small-gap-size));
+}
+
+#background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: opacity var(--transition-duration) ease-in-out;
+}
+
+body.dark-mode {
+    background-color: rgba(0, 0, 0, 0.4); 
+}
+
+body.light-mode {
+    background-color: rgba(255, 255, 255, 0.1); 
+}
+
+/* ==================================== */
+/* 1. Styling Liquid Glass Box Umum */
+/* ==================================== */
+.glass-box {
+    border-radius: 15px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    transition: background var(--transition-duration), border var(--transition-duration), color var(--transition-duration), box-shadow var(--transition-duration);
+    cursor: default; 
+    
+    /* Inti dari Efek Glassmorphism */
+    /* PENTING: Pastikan ini ada dan didukung browser */
+    backdrop-filter: blur(var(--blur-intensity)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-intensity)) saturate(180%); 
+}
+
+.glass-box {
+    background: var(--light-bg-color); /* Menggunakan variabel yang sudah diubah */
+    border: 1px solid var(--light-border-color);
+    color: var(--light-text-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px var(--light-border-color);
+}
+
+.dark-mode .glass-box {
+    background: var(--dark-bg-color); /* Menggunakan variabel yang sudah diubah */
+    border: 1px solid var(--dark-border-color);
+    color: var(--dark-text-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 0 0 0.5px var(--dark-border-color);
+}
+
+#counter-box {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.counter-label {
+    margin-right: 10px;
+}
+
+.counter-number {
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.reset-button {
+    cursor: pointer; 
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 15px; 
+}
+
+.reset-button:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), inset 0 0 0 0.5px var(--light-border-color);
+}
+
+.dark-mode .reset-button:hover {
+    box-shadow: 0 44px 15px rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px var(--dark-border-color);
+}
+
+/* ==================================== */
+/* 2. Styling Tombol Focus */
+/* ==================================== */
+.focus-toggle {
+    width: var(--toggle-width);
+    height: var(--toggle-height);
+    padding: 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: relative;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    
+    /* Gunakan properti Glass Box dan variabel yang sudah diubah */
+    background: var(--light-bg-color); /* Menggunakan variabel yang sudah diubah */
+    border: 1px solid var(--light-border-color);
+    color: var(--light-text-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px var(--light-border-color);
+    
+    /* PENTING: Pastikan backdrop-filter ada di sini juga */
+    backdrop-filter: blur(var(--blur-intensity)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-intensity)) saturate(180%);
+
+    transition: all var(--transition-duration) ease-in-out;
+}
+
+.dark-mode .focus-toggle {
+    background: var(--dark-bg-color); /* Menggunakan variabel yang sudah diubah */
+    border: 1px solid var(--dark-border-color);
+    color: var(--dark-text-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 0 0 0.5px var(--dark-border-color);
+}
+
+.moon-icon {
+    position: absolute;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.3) 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform var(--transition-duration) cubic-bezier(0.86, 0, 0.07, 1);
+    left: 6px;
+}
+
+.dark-mode .moon-icon {
+    transform: translateX(calc(var(--toggle-width) - var(--dot-size) - 12px));
+    background: radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    transition: opacity var(--transition-duration);
+}
+
+.arrows {
+    position: absolute;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    transition: transform var(--transition-duration);
+}
+
+.dark-mode .arrows {
+    transform: translateX(-10px) rotate(180deg);
+}
